@@ -8,13 +8,13 @@ import (
 	"github.com/ilyakaznacheev/cleanenv"
 )
 
-type httpserver struct {
-	Addr string `yaml:"address"`
+type Httpserver struct {
+	Addr string `yaml:"address" env-required:"true"`
 }
 type Config struct {
 	Env          string `yaml:"env" env:"ENV" env-required:"true" env-default:"production"`
 	Storage_path string `yaml:"storage_path" env-required:"true"`
-	httpserver   `yaml:"http_sever"`
+	Httpserver   `yaml:"http_server"`
 }
 
 func Mustload() *Config {
